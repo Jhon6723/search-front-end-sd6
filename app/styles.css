@@ -1,0 +1,39 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  background: #f3f6f4;
+  color: #182a23;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 920px; margin: auto; padding: 24px clamp(16px, 4vw, 44px) 48px; }
+header { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+header a { font-weight: 750; font-size: 1.1rem; }
+a { color: #126148; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.045em; margin: 32px 0 18px; }
+h2 { font-size: 1.14rem; margin: 0 0 12px; overflow-wrap: anywhere; }
+.panel, article { background: #fff; padding: clamp(16px, 3vw, 24px); border: 1px solid #dce5df; border-radius: 12px; }
+.panel > p:first-child { margin-top: 0; }
+.search-row { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; }
+.search-field { flex: 1 1 240px; }
+label { display: block; font-weight: 650; font-size: .9rem; margin-bottom: 6px; }
+input, select, button { font: inherit; padding: 9px 12px; border: 1px solid #829a8d; border-radius: 8px; min-height: 42px; }
+input { width: 100%; }
+button { background: #126148; color: white; font-weight: 650; border-color: #126148; cursor: pointer; }
+button.secondary { background: white; color: #126148; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid #217d63; outline-offset: 3px; }
+.summary, small, dt { color: #445b50; }
+.results { display: grid; gap: 12px; }
+dl { display: flex; gap: 12px 24px; flex-wrap: wrap; }
+dt { font-size: .8rem; }
+dd { margin: 2px 0 0; }
+article p { line-height: 1.55; overflow-wrap: anywhere; }
+mark { background: #fff0a5; color: inherit; border-radius: 2px; }
+.suggestions { list-style: none; padding: 0; margin: 12px 0 0; }
+.suggestions button { width: 100%; text-align: left; color: #182a23; background: #f3f6f4; border-color: transparent; }
+.suggestions li + li { margin-top: 4px; }
+.pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+.notice { background: #ffeddf; padding: 12px; border-radius: 8px; }
+.token-form { display: grid; gap: 8px; margin-top: 18px; max-width: 400px; }
+.token-form button { justify-self: start; }
