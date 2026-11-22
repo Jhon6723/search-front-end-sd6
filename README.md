@@ -50,7 +50,14 @@ El modo manual está deshabilitado por defecto. Para habilitarlo, configura `SEA
 
 ## Compilación y CI
 
-El `Dockerfile` del repositorio genera una imagen standalone de Next.js con `node:22-alpine`. El pipeline de GitLab instala las dependencias desde el lockfile con `npm ci` y verifica la compilación con `npm run build`.
+El `Dockerfile` del repositorio genera una imagen standalone de Next.js con `node:22-alpine`. El pipeline de GitLab sigue el patrón de `acl-service`:
+
+- `build_image` compila la imagen y la sube al Container Registry del proyecto con un tag candidato `ci:<pipeline>-<job>`.
+- `verify_code` instala las dependencias desde el lockfile con `npm ci` y verifica la compilación con `npm run build`.
+- `smoke_image` levanta la imagen candidata sin red y comprueba que `/search-ui` responda 200.
+- `publish_image` promociona el digest del candidato al tag del commit (`:<sha>`) y a `develop` o `latest` según la rama.
+
+Para usar la imagen publicada en el despliegue unificado, define `SEARCH_UI_IMAGE` en `ocr-service` con el tag o digest del registry; si no, el Compose la compila desde este checkout.
 
 ## Validación
 
