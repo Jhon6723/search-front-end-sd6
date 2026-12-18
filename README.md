@@ -14,10 +14,12 @@ Requiere Docker Compose 2.24.4 o posterior, las imágenes de ACL y Paperless que
 
 En el Compose de `ocr-service`, el contexto de compilación del servicio `search-ui` debe apuntar a `../search-front-end`. Si tu carpeta tiene otro nombre o ubicación, configura `SEARCH_UI_BUILD_CONTEXT` con la ruta al frontend desde `ocr-service`.
 
-Desde `ocr-service`, levanta el stack y la UI:
+Desde `ocr-service`, levanta el stack y la UI (en desarrollo local `docker-compose.override.yml` habilita search-ui automáticamente; usa la bandera de perfil solo si ejecutas `docker-compose.yml` sin el override):
 
 ```sh
-docker compose --profile search-ui up -d --build
+docker compose up -d --build
+# O sin docker-compose.override.yml:
+# docker compose -f docker-compose.yml --profile search-ui up -d --build
 ```
 
 Si Kong ya estaba ejecutándose cuando aplicaste cambios a `kong.yml`, reinícialo para cargar la configuración:
