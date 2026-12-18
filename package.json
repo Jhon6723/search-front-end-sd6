@@ -1,6 +1,7 @@
 {
   "name": "paperless-search-ui",
   "version": "1.0.0",
+  "description": "Read-only document search mini UI in Next.js and React authenticated with Keycloak OIDC PKCE and routed through Kong Gateway",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
